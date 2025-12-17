@@ -18,13 +18,14 @@ import java.util.Optional;
 @RestController
 @RequestMapping("v1/ticket")
 @RequiredArgsConstructor
-public class TickerController {
+public class TicketController {
     private final TicketService ticketService;
 
     @PostMapping("/save")
     public void saveTicket(@RequestBody Ticket ticket) {
         ticketService.saveTicket(ticket);
     }
+
 
     @GetMapping("/{id}")
     public Optional<Ticket> getById(@PathVariable Long id) {

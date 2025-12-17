@@ -6,7 +6,5 @@ import project.ticketsalesapplication.entity.Ticket;
 
 @Repository
 public interface TicketRepository extends JpaRepository<Ticket, Long> {
-   Ticket findById(String name);
-
-
+    Ticket findById(String name);
 }
