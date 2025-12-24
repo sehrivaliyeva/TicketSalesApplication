@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import project.ticketsalesapplication.dto.TicketRequestDto;
 import project.ticketsalesapplication.entity.Ticket;
 import project.ticketsalesapplication.service.TicketService;
 
@@ -22,10 +23,9 @@ public class TicketController {
     private final TicketService ticketService;
 
     @PostMapping("/save")
-    public void saveTicket(@RequestBody Ticket ticket) {
-        ticketService.saveTicket(ticket);
+    public void saveTicket(@RequestBody TicketRequestDto ticketRequestDto) {
+        ticketService.save(ticketRequestDto);
     }
-
 
     @GetMapping("/{id}")
     public Optional<Ticket> getById(@PathVariable Long id) {
